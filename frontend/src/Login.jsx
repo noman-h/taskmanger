@@ -3,6 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "./firebaseConfig";
+import Googlelogin from "./Googlelogin";
 
 function Login() {
   const navigate = useNavigate();
@@ -143,6 +144,8 @@ function Login() {
           <button className="btn-primary cursor-pointer" type="submit">
             Login
           </button>
+
+          <Googlelogin/>
 
           <button
             className="btn-secondary cursor-pointer"

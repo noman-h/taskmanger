@@ -3,6 +3,7 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "./firebaseConfig";
+import Googlelogin from "./Googlelogin";
 
 function Singup() {
   const navigate = useNavigate();
@@ -150,9 +151,7 @@ function Singup() {
             Sign up
           </button>
 
-          <button className="btn-primary cursor-pointer" type="button">
-            gmail
-          </button>
+          <Googlelogin/>
 
           <button
             className="btn-secondary cursor-pointer"

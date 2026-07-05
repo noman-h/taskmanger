@@ -8,6 +8,7 @@ const firebaseauth=require('../Middleware/firebaseauth')
 
 router.post('/singup',logincontroller.singup)
 router.post('/login',firebaseauth,logincontroller.login)
+router.post('/googlelogin',firebaseauth,logincontroller.googlelogin)
 router.patch('/otpsend',logincontroller.otpsend)
 router.patch('/otpcheck',logincontroller.otpcheck)
 router.patch('/forgetpass',logincontroller.forgetpass)

@@ -60,6 +60,25 @@ catch(err){
 }
 }
 
+exports.googlelogin=async (req,res)=>{
+    
+     try{
+    const {email}=req.body
+    const data=req.body
+    
+    const result=await user.findOne({email})
+    if(!result){  
+      await user.create({...data})
+    }
+    
+     const token=jwt.sign({email},process.env.secretkey,{expiresIn:"1d"})  
+     return res.status(200).json({message:"login successfully",token,result})
+}
+catch(err){
+    res.status(500).json({message:"internal server error",err})
+}
+}
+
 exports.getuser = async (req,res)=>{
     try{
         const email=req.user.email

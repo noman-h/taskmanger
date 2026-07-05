@@ -21,7 +21,14 @@ const userSchema=mongoose.Schema(
         },
         password:{
              type:String,
-            require:true
+            require:function (){
+                return this.authtype==='local'
+            }
+        },
+        authtype:{
+             type:String,
+             enum:["google","local"],
+             default:"local"    
         },
         theme:{
             type:String,

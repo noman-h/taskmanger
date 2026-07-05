@@ -6,6 +6,11 @@ function Pdfdownload({tasks}) {
     const token=localStorage.getItem("token")
     async function handlepdf(tasks) {
         try{
+          if(tasks.length===0){
+            alert("no tasks available to download")
+            return;
+          }
+
         const response = await axios.post(
         "http://localhost:5000/task/taskpdf",
         {
