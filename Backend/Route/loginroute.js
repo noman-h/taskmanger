@@ -1,0 +1,19 @@
+const express=require('express')
+const router=express.Router()
+
+const logincontroller=require('../Controller/logincontroller')
+
+const auth=require("../Middleware/auth")
+const firebaseauth=require('../Middleware/firebaseauth')
+
+router.post('/singup',logincontroller.singup)
+router.post('/login',firebaseauth,logincontroller.login)
+router.patch('/otpsend',logincontroller.otpsend)
+router.patch('/otpcheck',logincontroller.otpcheck)
+router.patch('/forgetpass',logincontroller.forgetpass)
+router.patch('/changetheme',auth,logincontroller.changetheme)
+router.patch('/resetpass',auth,logincontroller.resetpass)
+router.get('/getuser',auth,logincontroller.getuser)
+router.get('/alluser',auth,logincontroller.alluser)
+
+module.exports=router
