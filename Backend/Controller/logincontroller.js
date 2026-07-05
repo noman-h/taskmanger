@@ -223,7 +223,7 @@ exports.changetheme=async (req,res)=>{
          return  res.status(404).json({message : "user not found"})
       }
       else{
-      const updated=await user.findOneAndUpdate({email},{status:theme},{new:true})
+      const updated=await user.findOneAndUpdate({email},{status:theme})
    
       return res.status(200).json({message : "changed successfully",updated})
       }
