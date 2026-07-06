@@ -1,7 +1,10 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 function Addtask({taskstatus,settaskstatus,gettasks,edit,setedit}) {
+
+  const navigate=useNavigate()
     const token=localStorage.getItem("token")
 
       const [taskd,settaskd]=useState({

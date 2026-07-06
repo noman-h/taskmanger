@@ -35,10 +35,10 @@ function Googlelogin() {
           alert("logined successfully");}
 
           navigate('/')
-      console.log("Backend Response:", response);
+     
      
     } catch (error) {
-      console.error("Authentication failed:", error);
+    alert(error)
     }
   };
 

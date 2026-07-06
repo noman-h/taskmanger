@@ -66,7 +66,7 @@ exports.googlelogin=async (req,res)=>{
     const {email}=req.body
     const data=req.body
     
-    const result=await user.findOne({email})
+    const result=await user.findOne({email}) 
     if(!result){  
      const created=await user.create({...data})
      const token=jwt.sign({email},process.env.secretkey,{expiresIn:"10min"})  

@@ -71,7 +71,7 @@ function Deletedtasks() {
       i.taskassignby._id === u._id,
     );
   }
-  console.log(alltasks);
+  
   
   return (
     <div className="app-page">
