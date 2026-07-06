@@ -68,11 +68,15 @@ exports.googlelogin=async (req,res)=>{
     
     const result=await user.findOne({email})
     if(!result){  
-      await user.create({...data})
+     const created=await user.create({...data})
+     const token=jwt.sign({email},process.env.secretkey,{expiresIn:"10min"})  
+     return res.status(200).json({message:"login successfully",token,result:created})
     }
-    
-     const token=jwt.sign({email},process.env.secretkey,{expiresIn:"1d"})  
+    else {
+        const token=jwt.sign({email},process.env.secretkey,{expiresIn:"10min"})  
      return res.status(200).json({message:"login successfully",token,result})
+    }
+       
 }
 catch(err){
     res.status(500).json({message:"internal server error",err})
