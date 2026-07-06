@@ -69,11 +69,11 @@ exports.googlelogin=async (req,res)=>{
     const result=await user.findOne({email}) 
     if(!result){  
      const created=await user.create({...data})
-     const token=jwt.sign({email},process.env.secretkey,{expiresIn:"10min"})  
+     const token=jwt.sign({email},process.env.secretkey,{expiresIn:"1d"})  
      return res.status(200).json({message:"login successfully",token,result:created})
     }
     else {
-        const token=jwt.sign({email},process.env.secretkey,{expiresIn:"10min"})  
+        const token=jwt.sign({email},process.env.secretkey,{expiresIn:"1d"})  
      return res.status(200).json({message:"login successfully",token,result})
     }
        
