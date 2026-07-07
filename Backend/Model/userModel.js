@@ -4,16 +4,16 @@ const userSchema=mongoose.Schema(
     {
         name:{
             type:String,
-            require:true
+            required:true
         },
         email:{
            type:String,
-            require:true,
+            required:true,
             unique:true   
         },
         phone:{
             type:Number,
-            require:true
+            required:true
         },
         role:{
            type:String,
@@ -21,7 +21,7 @@ const userSchema=mongoose.Schema(
         },
         password:{
              type:String,
-            require:function (){
+            required:function (){
                 return this.authtype==='local'
             }
         },

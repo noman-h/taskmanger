@@ -4,15 +4,15 @@ const taskSchema=mongoose.Schema(
     {
         taskname:{
             type:String,
-            require:true
+            required:true
         },
         taskdescription:{
            type:String,
-            require:true,  
+            required:true,  
         },
         taskduedate:{
             type:Date,
-            require:true, 
+            required:true, 
         },
         taskactivity:{
            type:String,
