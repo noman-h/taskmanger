@@ -5,6 +5,9 @@ const cors=require("cors")
 const fileupload=require("express-fileupload")
 const admin = require("firebase-admin");
 
+const cronshedule=require('../Backend/utils/cronscheduling')
+
+cronshedule()
 
 const serviceAccount=require('./taskmanager-c1485-firebase-adminsdk-fbsvc-577d01a30c.json')
 

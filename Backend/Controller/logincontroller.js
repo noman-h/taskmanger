@@ -1,7 +1,9 @@
 const user=require("../Model/userModel")
+const devices=require("../Model/logindevice")
 const jwt=require('jsonwebtoken')
 const bcrypt=require('bcrypt')
 const moment=require('moment')
+const os=require('os')
 
 
 exports.singup=async(req,res)=>{
@@ -52,6 +54,14 @@ exports.login=async (req,res)=>{
     if(!match){
          return res.status(400).json({message:"login failed"})
        }
+      const device={
+        user:result._id,
+        hostname:os.hostname(),
+        platform:os.platform(),
+        arch:os.arch(),
+        ostype:os.type()
+      } 
+     await devices.create(device)  
      const token=jwt.sign({email},process.env.secretkey,{expiresIn:"1d"})  
      return res.status(200).json({message:"login successfully",token,result})
 }

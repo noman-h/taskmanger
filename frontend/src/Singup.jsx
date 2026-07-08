@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { createUserWithEmailAndPassword } from "firebase/auth";
 import { auth } from "./firebaseConfig";
 import Googlelogin from "./Googlelogin";
 
@@ -16,19 +15,6 @@ function Singup() {
 
   const [err, seterr] = useState({});
 
-  async function register(email, password) {
-    try {
-      const userCredential = await createUserWithEmailAndPassword(
-        auth,
-        email,
-        password,
-      );
-
-      console.log(userCredential.user);
-    } catch (error) {
-      console.log(error.message);
-    }
-  }
 
   async function handlesubmit(e) {
     e.preventDefault();

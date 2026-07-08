@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "./firebaseConfig";
 import Googlelogin from "./Googlelogin";
 
@@ -26,24 +25,10 @@ function Login() {
 
     if (Object.keys(obj).length === 0) {
       try {
-        const userCredential = await signInWithEmailAndPassword(
-          auth,
-          logind.email,
-          logind.password,
-        );
-        const user = userCredential.user;
-      
-        
-        const tokenid = await user.getIdToken();
 
         const result = await axios.post(
           `http://localhost:5000/task/login`,
-          { email: logind.email, password: logind.password },
-          {
-            headers: {
-              Authorization: `Bearer ${tokenid}`,
-            },
-          },
+          { email: logind.email, password: logind.password }
         );
 
         const token = result?.data?.token;
@@ -66,28 +51,7 @@ function Login() {
         } else if (err.status === 400) {
           obj.password = "wrong password";
         } else { 
-
-        if (err.code) {
-
-    switch (err.code) {
-
-      case "auth/invalid-credential":
-        obj.password = "Invalid email or password";
-        break;
-
-      case "auth/invalid-email":
-        obj.email = "Invalid email";
-        break;
-
-      case "auth/too-many-requests":
-        alert("Too many attempts. Try again later.");
-        break;
-
-      default:
         alert(err.message);
-    }
-
-  }
         }
       }
     }
