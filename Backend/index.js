@@ -25,7 +25,7 @@ app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 app.use(fileupload())
 
-const port=5000
+const port = process.env.PORT || 4000
 
 const url="mongodb://localhost:27017/tasksuser"
 
