@@ -11,10 +11,6 @@ cronshedule()
 
 const serviceAccount=JSON.parse(process.env.serviceaccount)
 
-console.log(serviceAccount);
-
-
-
 
 
 admin.initializeApp({
