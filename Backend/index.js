@@ -35,8 +35,8 @@ mongoose.connect(url)
 .then((res)=> console.log("database connected"))
 .catch((rej)=> console.log("not connected"))
 
-const loginrouter=require('./Route/loginroute')
-const tasksrouter=require('./Route/tasksroute')
+const loginrouter=require('./route/loginroute')
+const tasksrouter=require('./route/tasksroute')
 
 app.use("/task",loginrouter)
 app.use("/task",tasksrouter)

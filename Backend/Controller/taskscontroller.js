@@ -1,6 +1,6 @@
 const { findByIdAndUpdate } = require("../../../filestructure/model/usermodel");
-const tasks = require("../Model/taskModel");
-const user = require("../Model/userModel");
+const tasks = require("../model/taskModel");
+const user = require("../model/userModel");
 const nodemailer = require("nodemailer");
 const { uploadimage } = require("../utils/file");
 

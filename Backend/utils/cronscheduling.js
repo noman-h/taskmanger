@@ -1,26 +1,32 @@
-const cron=require('node-cron')
-const tasks=require('../Model/taskModel')
-const moment=require('moment')
+const cron = require("node-cron");
+const tasks = require("../model/taskModel");
+const moment = require("moment");
 
-const {mailsender}=require('../utils/helper')
+const { mailsender } = require("../utils/helper");
 
-
-
-module.exports=function cronschedule(){
-  cron.schedule('0 0 * * *',async ()=>{
-   const alltasks=await tasks.find()
-   const filtered=alltasks.filter((i)=>{
-       if(i.taskactivity!=='completed' && moment(i.taskduedate).isSame(moment(),'day')) return i;
-    } )
-    if(filtered.length>0){
-      const tasksrows=filtered.map((task,i)=>
-        `<tr>
+module.exports = function cronschedule() {
+  cron.schedule("0 0 * * *", async () => {
+    const alltasks = await tasks.find();
+    const filtered = alltasks.filter((i) => {
+      if (
+        i.taskactivity !== "completed" &&
+        moment(i.taskduedate).isSame(moment(), "day")
+      )
+        return i;
+    });
+    if (filtered.length > 0) {
+      const tasksrows = filtered
+        .map(
+          (task, i) =>
+            `<tr>
         <td>${i + 1}</td>
         <td>${task.taskname}</td>
         <td>${task.taskactivity}</td>
         <td>${task.taskduedate}</td>
       </tr>
-      `).join("")   
+      `,
+        )
+        .join("");
 
       const html = `
 <!DOCTYPE html>
@@ -67,9 +73,11 @@ ${tasksrows}
 </body>
 </html>
 `;
-      mailsender('hasanmansuri963656@gmail.com','pending tasks of the date',html)
+      mailsender(
+        "hasanmansuri963656@gmail.com",
+        "pending tasks of the date",
+        html,
+      );
     }
-    
-})
-}
-
+  });
+};
