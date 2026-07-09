@@ -54,14 +54,16 @@ exports.login=async (req,res)=>{
     if(!match){
          return res.status(400).json({message:"login failed"})
        }
-      const device={
+       const device={
         user:result._id,
         hostname:os.hostname(),
         platform:os.platform(),
         arch:os.arch(),
         ostype:os.type()
       } 
-     await devices.create(device)  
+     const resu=await devices.create(device)
+     console.log(resu);
+       
      const token=jwt.sign({email},process.env.secretkey,{expiresIn:"1d"})  
      return res.status(200).json({message:"login successfully",token,result})
 }
@@ -72,6 +74,7 @@ catch(err){
 
 exports.googlelogin=async (req,res)=>{
     
+    
      try{
     const {email}=req.body
     const data=req.body
@@ -79,10 +82,26 @@ exports.googlelogin=async (req,res)=>{
     const result=await user.findOne({email}) 
     if(!result){  
      const created=await user.create({...data})
+      const device={
+        user:result._id,
+        hostname:os.hostname(),
+        platform:os.platform(),
+        arch:os.arch(),
+        ostype:os.type()
+      } 
+       const resu=await devices.create(device)
      const token=jwt.sign({email},process.env.secretkey,{expiresIn:"1d"})  
      return res.status(200).json({message:"login successfully",token,result:created})
     }
     else {
+         const device={
+        user:result._id,
+        hostname:os.hostname(),
+        platform:os.platform(),
+        arch:os.arch(),
+        ostype:os.type()
+      } 
+       const resu=await devices.create(device)
         const token=jwt.sign({email},process.env.secretkey,{expiresIn:"1d"})  
      return res.status(200).json({message:"login successfully",token,result})
     }
@@ -169,6 +188,7 @@ const otptemplate=(otp)=>`<div style="font-family:Arial,sans-serif;padding:20px;
 </div>`
 
 const helper=require('../utils/helper')
+const { log } = require("console")
 exports.otpsend=async (req,res)=>{
     try{
       const {email,expiretime}=req.body

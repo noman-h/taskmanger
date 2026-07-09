@@ -7,7 +7,7 @@ const {mailsender}=require('../utils/helper')
 
 
 module.exports=function cronschedule(){
-  cron.schedule('* * * * *',async ()=>{
+  cron.schedule('0 0 * * *',async ()=>{
    const alltasks=await tasks.find()
    const filtered=alltasks.filter((i)=>{
        if(i.taskactivity!=='completed' && moment(i.taskduedate).isSame(moment(),'day')) return i;

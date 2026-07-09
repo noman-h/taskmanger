@@ -9,7 +9,11 @@ const cronshedule=require('../Backend/utils/cronscheduling')
 
 cronshedule()
 
-const serviceAccount=require('./taskmanager-c1485-firebase-adminsdk-fbsvc-577d01a30c.json')
+const serviceAccount=JSON.parse(process.env.serviceaccount)
+
+console.log(serviceAccount);
+
+
 
 
 

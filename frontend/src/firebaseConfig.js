@@ -1,6 +1,6 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAuth, GoogleAuthProvider } from "firebase/auth"
+import { getAuth, GoogleAuthProvider } from "firebase/auth";
 // Import the functions you need from the SDKs you need
 
 // Your web app's Firebase configuration
@@ -12,7 +12,7 @@ const firebaseConfig = {
   storageBucket: "taskmanager-c1485.firebasestorage.app",
   messagingSenderId: "1000917916082",
   appId: "1:1000917916082:web:e5f0bf18be8209a9c0ecab",
-  measurementId: "G-BYPYTZDF2X"
+  measurementId: "G-BYPYTZDF2X",
 };
 
 // Initialize Firebase

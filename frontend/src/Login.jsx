@@ -13,9 +13,6 @@ function Login() {
     password: "",
   });
 
-
-  
-
   async function handlesubmit(e) {
     e.preventDefault();
     const obj = {};
@@ -25,11 +22,10 @@ function Login() {
 
     if (Object.keys(obj).length === 0) {
       try {
-
-        const result = await axios.post(
-          `http://localhost:5000/task/login`,
-          { email: logind.email, password: logind.password }
-        );
+        const result = await axios.post(`http://localhost:5000/task/login`, {
+          email: logind.email,
+          password: logind.password,
+        });
 
         const token = result?.data?.token;
         const role = result?.data?.result?.role;
@@ -50,8 +46,8 @@ function Login() {
           obj.email = "email not found";
         } else if (err.status === 400) {
           obj.password = "wrong password";
-        } else { 
-        alert(err.message);
+        } else {
+          alert(err.message);
         }
       }
     }
@@ -109,7 +105,7 @@ function Login() {
             Login
           </button>
 
-          <Googlelogin/>
+          <Googlelogin />
 
           <button
             className="btn-secondary cursor-pointer"
