@@ -2,7 +2,7 @@ const cron = require("node-cron");
 const tasks = require("../model/taskmodel");
 const moment = require("moment");
 
-const { mailsender } = require("../utils/helper");
+const { mailsender } = require("./helper");
 
 module.exports = function cronschedule() {
   cron.schedule("0 0 * * *", async () => {

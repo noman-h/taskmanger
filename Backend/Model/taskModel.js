@@ -39,4 +39,5 @@ const taskSchema=mongoose.Schema(
     }
 )
 
-module.exports=mongoose.model('tasks',taskSchema)
+
+module.exports=mongoose.models.tasks || mongoose.model("tasks", taskSchema)
