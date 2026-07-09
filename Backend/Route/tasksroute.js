@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const taskscontroller = require("../controller/taskscontroller");
+const taskscontroller = require("../Controller/taskscontroller");
 const auth = require("../middleware/auth");
 const firebaseauth = require("../middleware/firebaseauth");
 

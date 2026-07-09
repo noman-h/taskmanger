@@ -1,5 +1,5 @@
-const user = require("../model/usermodel");
-const devices = require("../model/logindevice");
+const user = require("../Model/userModel");
+const devices = require("../Model/loginModel");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
 const moment = require("moment");
@@ -181,7 +181,7 @@ const otptemplate = (
   <p>If you didn't request this, please ignore this email.</p>
 </div>`;
 
-const helper = require("../utils/helper");
+const helper = require("../Utils/helper");
 const { log } = require("console");
 exports.otpsend = async (req, res) => {
   try {

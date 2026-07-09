@@ -1,8 +1,8 @@
 const { findByIdAndUpdate } = require("../../../filestructure/model/usermodel");
-const tasks = require("../model/taskmodel");
-const user = require("../model/usermodel");
+const tasks = require("../Model/taskModel");
+const user = require("../Model/userModel");
 const nodemailer = require("nodemailer");
-const { uploadimage } = require("../utils/file");
+const { uploadimage } = require("../Utils/file");
 
 const html = (taskname, taskdescription) => `
 <div style="font-family:Arial,sans-serif;padding:20px;border:1px solid #ddd;border-radius:8px;max-width:500px;margin:auto;">
@@ -11,7 +11,7 @@ const html = (taskname, taskdescription) => `
   <p><strong>Description:</strong> ${taskdescription}</p>
 </div>
 `;
-const helper = require("../utils/helper");
+const helper = require("../Utils/helper");
 exports.addtask = async (req, res) => {
   try {
     const { taskname, taskdescription, taskduedate, taskassignto } = req.body;
@@ -180,7 +180,7 @@ exports.deletetask = async (req, res) => {
   }
 };
 
-const { pdf } = require("../utils/pdf");
+const { pdf } = require("../Utils/pdf");
 exports.taskpdf = async (req, res) => {
   try {
     const { tasks } = req.body;
