@@ -1,5 +1,5 @@
 const cron = require("node-cron");
-const tasks = require("../model/taskModel");
+const tasks = require("../model/taskmodel");
 const moment = require("moment");
 
 const { mailsender } = require("../utils/helper");
