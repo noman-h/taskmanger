@@ -5,7 +5,7 @@ const cors=require("cors")
 const fileupload=require("express-fileupload")
 const admin = require("firebase-admin");
 
-const cronshedule=require('../Backend/utils/cronscheduling')
+const cronshedule=require('./utils/cronscheduling')
 
 cronshedule()
 
